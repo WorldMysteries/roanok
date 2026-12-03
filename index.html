@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Колония Роанок — интерактивный таймлайн загадки «CROATOAN»</title>
+  <meta name="description" content="Интерактивная хронология Пропавшей колонии Роанок: от экспедиции 1584 года до археологических находок XXI века.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Фоновые «звёзды» создаются из script.js -->
+
+  <header class="hero">
+    <p class="hero__era">1587 — 1590 · остров Роанок · Северная Каролина</p>
+    <h1 class="hero__title">Колония Роанок</h1>
+    <p class="hero__word">«<span lang="en">CROATOAN</span>»</p>
+    <p class="hero__lead">
+      Более 100 английских колонистов исчезли между 1587 и 1590 годами.
+      На столбе палисада осталось только одно вырезанное слово — «CROATOAN».
+      Свежие археологические находки XXI века приближают нас к ответу,
+      но окончательной разгадки нет до сих пор.
+    </p>
+    <div class="hero__stats">
+      <div class="stat"><span class="stat__num">115</span><span class="stat__label">колонистов пропало</span></div>
+      <div class="stat"><span class="stat__num">3</span><span class="stat__label">года молчания колонии</span></div>
+      <div class="stat"><span class="stat__num">436+</span><span class="stat__label">лет без ответа</span></div>
+      <div class="stat"><span class="stat__num">1</span><span class="stat__label">надпись-«сообщение»</span></div>
+    </div>
+    <a href="#timeline" class="hero__scroll" aria-label="Прокрутить к таймлайну">▼ прокрутите таймлайн ▼</a>
+  </header>
+
+  <main>
+    <section class="intro" id="intro">
+      <h2>Одно слово вместо сотни людей</h2>
+      <p>
+        В августе 1590 года губернатор Джон Уайт вернулся за своей колонией —
+        женой, дочерью, внучкой Вирджинией Дэр и ещё сотней поселенцев.
+        Форт на острове Роанок был пуст: дома аккуратно разобраны, сундук с книгами
+        закопан, но ни тел, ни следов боя. На столбе палисада крупными буквами было
+        вырезано «CROATOAN» — без креста, который по уговору означал бы беду.
+        Уайт заключил, что колонисты ушли к племени кроатан на острове Гаттерас,
+        но проверить это помешал шторм. Так началось самое загадочное «исчезновение»
+        в истории Америки.
+      </p>
+      <p>
+        Ниже — хронология дела: одиннадцать ключевых дат от первого плавания 1584 года
+        до раскопок на мысе Кейп-Крик, где найдены меч, золотое кольцо и следы
+        кузнечной мастерской. Нажмите на любую карточку, чтобы открыть подробности.
+      </p>
+    </section>
+
+    <nav class="filters" id="filters" aria-label="Фильтр событий по категориям"></nav>
+
+    <section class="timeline" id="timeline" aria-label="Таймлайн событий">
+      <div class="timeline__line" aria-hidden="true"></div>
+      <!-- Карточки рендерятся из data.js -->
+    </section>
+
+    <section class="theories">
+      <h2>Три главные версии</h2>
+      <div class="theories__grid">
+        <article class="theory theory--croatoan">
+          <h3>🛶 Ушли к кроатанам</h3>
+          <p>Надпись «CROATOAN», находки Кейп-Крика (меч, шлак, посуда) и предания племени хаттерасов о «предках-англичанах». Самая сильная гипотеза сегодня.</p>
+        </article>
+        <article class="theory theory--inland">
+          <h3>🗺️ Ушли вглубь материка</h3>
+          <p>Символы под латунной заплаткой на «карте Дэри» и английская керамика на Site X у Салимон-Крика, рядом с племенем чованок.</p>
+        </article>
+        <article class="theory theory--killed">
+          <h3>⚔️ Уничтожены</h3>
+          <p>Рассказ вождя Поухэтана (1608) о резне колонии. Слабое место: ни массовых захоронений, ни следов насилия археологи не нашли.</p>
+        </article>
+      </div>
+      <p class="theories__note">
+        Возможно, колония разделилась на две группы — тогда версии о кроатанах и о
+        материке не исключают друг друга, а дополняют.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p lang="en" class="footer__word">CROATOAN</p>
+    <p>Интерактивная хронология «Пропавшей колонии». Чистый HTML + CSS + JavaScript, без библиотек.</p>
+    <p>Факты: First Colony Foundation (2015–2020), Британский музей (карта Уайта), раскопки Cape Creek / ECU.</p>
+  </footer>
+
+  <!-- Всплывающее окно события -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__card">
+      <button class="modal__close" data-close aria-label="Закрыть">&times;</button>
+      <p class="modal__date" id="modalDate"></p>
+      <h3 class="modal__title" id="modalTitle"></h3>
+      <p class="modal__badge" id="modalBadge"></p>
+      <ul class="modal__details" id="modalDetails"></ul>
+      <p class="modal__fact" id="modalFact"></p>
+      <div class="modal__nav">
+        <button class="modal__navbtn" id="modalPrev">← Предыдущее</button>
+        <button class="modal__navbtn" id="modalNext">Следующее →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
