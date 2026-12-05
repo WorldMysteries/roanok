@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Участники колонии Роанок: Джон Уайт, Вирджиния Дэр, Ральф Лейн, Мантео, Ванчезе, Саймон Фернандес и другие люди, чьи судьбы связаны с загадкой CROATOAN." />
+    <title>Участники колонии Роанок · CROATOAN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="CROATOAN — на главную">
+          <span class="brand-word">CROATOAN</span>
+          <span class="brand-sub">Колония Роанок · 1587–1590</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Меню</button>
+        <nav class="nav" id="site-nav" aria-label="Основная навигация">
+          <a href="index.html">Главная</a>
+          <a href="history.html">История</a>
+          <a href="timeline.html">Хронология</a>
+          <a href="people.html" aria-current="page">Участники</a>
+          <a href="theories.html">Теории</a>
+          <a href="evidence.html">Находки</a>
+          <a href="map.html">Карта</a>
+          <a href="legends.html">Легенды</a>
+          <a href="quiz.html">Викторина</a>
+          <a href="sources.html">Источники</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <p class="crumbs"><a href="index.html">Главная</a> / Участники</p>
+          <p class="eyebrow">Люди и их судьбы</p>
+          <h1>Участники событий</h1>
+          <p>Колонисты, командиры, учёные и коренные союзники. Нажмите на карточку, чтобы открыть подробности и судьбу каждого человека.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="filter-row" role="group" aria-label="Фильтр участников">
+            <button class="filter-btn" type="button" data-cat="all" aria-pressed="true">Все</button>
+            <button class="filter-btn" type="button" data-cat="colonists" aria-pressed="false">Колонисты и учёные</button>
+            <button class="filter-btn" type="button" data-cat="leaders" aria-pressed="false">Командиры и патроны</button>
+            <button class="filter-btn" type="button" data-cat="indigenous" aria-pressed="false">Коренные жители</button>
+          </div>
+
+          <div class="people-grid">
+            <button class="person reveal" type="button" data-id="john-white" data-cat="colonists">
+              <span class="person-avatar" aria-hidden="true">JW</span>
+              <h3>Джон Уайт</h3>
+              <span class="role">Губернатор 1587 года</span>
+              <p class="short">Художник, картограф и губернатор второй колонии. Вернулся в Англию и не смог вернуться к колонистам.</p>
+              <span class="more">Подробнее →</span>
+            </button>
+            <button class="person reveal" type="button" data-id="virginia-dare" data-cat="colonists">
+              <span class="person-avatar" aria-hidden="true">VD</span>
+              <h3>Вирджиния Дэр</h3>
+              <span class="role">Родилась 18 августа 1587 года</span>
+              <p class="short">Первый англичанин, рождённый в Америке. Её судьба до сих пор неизвестна.</p>
+              <span class="more">Подробнее →</span>
+            </button>
+            <button class="person reveal" type="button" data-id="eleanor-dare" data-cat="colonists">
+              <span class="person-avatar" aria-hidden="true">ED</span>
+              <h3>Элинор Дэр</h3>
+              <span class="role">Дочь Уайта</span>
+              <p class="short">Отправилась в Америку беременной. Пропала вместе с колонией.</p>
+              <span class="more">Подробнее →</span>
+            </button>
+            <button class="person reveal" type="button" data-id="ananias-dare" data-cat="colonists">
+              <span class="person-avatar" aria-hidden="true">AD</span>
+              <h3>Ананиас Дэр</h3>
+              <span class="role">Помощник губернатора</span>
+              <p class="short">Муж Элинор и отец Вирджинии. Входил в круг советников Уайта.</p>
+              <span class="more">Подробнее →</span>
+            </button>
+            <button class="person reveal" type="button" data-id="thomas-harriot" data-cat="colonists">
+              <span class="person-avatar" aria-hidden="true">TH</span>
+              <h3>Томас Харриот</h3>
+              <span class="role">Учёный и этнограф</span>
+              <p class="short">Выучил язык местных жителей и описал край в книге 1588 года.</p>
+              <span class="more">Подробнее →</span>
+            </button>
+            <button class="person reveal" type="button" data-id="ralph-lane" data-cat="leaders">
+              <span class="person-avatar side-rust" aria-hidden="true">RL</span>
+              <h3>Ральф Лейн</h3>
+              <span class="role">Губернатор первой колонии</span>
+              <p class="short">Военный руководитель, построивший форт на острове Роанок в 1585 году.</p>
+              <span class="more">Подробнее →</span>
+            </button>
+            <button class="person reveal" type="button" data-id="simon-fernandes" data-cat="leaders">
+              <span class="person-avatar side-sea" aria-hidden="true">SF</span>
+              <h3>Саймон Фернандес</h3>
+              <span class="role">Лоцман флота 1587 года</span>
+              <p class="short">Отказался везти колонистов к Чесапику и высадил их на Роаноке.</p>
+              <span class="more">Подробнее →</span>
+            </button>
+            <button class="person reveal" type="button" data-id="richard-grenville" data-cat="leaders">
+              <span class="person-avatar side-rust" aria-hidden="true">RG</span>
+              <h3>Ричард Гренвилл</h3>
+              <span class="role">Командир флота 1585 года</span>
+              <p class="short">Привёз первую колонию и оставил на Роаноке отряд из 15 человек.</p>
+              <span class="more">Подробнее →</span>
+            </button>
+            <button class="person reveal" type="button" data-id="walter-raleigh" data-cat="leaders">
+              <span class="person-avatar side-sea" aria-hidden="true">WR</span>
+              <h3>Уолтер Рэли</h3>
+              <span class="role">Владелец патента 1584 года</span>
+              <p class="short">Фаворит королевы и спонсор экспедиций, который сам в Америку не отправился.</p>
+              <span class="more">Подробнее →</span>
+            </button>
+            <button class="person reveal" type="button" data-id="manteo" data-cat="indigenous">
+              <span class="person-avatar side-sage" aria-hidden="true">M</span>
+              <h3>Мантео</h3>
+              <span class="role">Кроатоанец, союзник англичан</span>
+              <p class="short">Был в Англии, стал переводчиком и проводником. Назван «Лордом Роанока».</p>
+              <span class="more">Подробнее →</span>
+            </button>
+            <button class="person reveal" type="button" data-id="wanchese" data-cat="indigenous">
+              <span class="person-avatar side-sage" aria-hidden="true">W</span>
+              <h3>Ванчезе</h3>
+              <span class="role">Секотанец</span>
+              <p class="short">Привезён в Англию вместе с Мантео и помогал Харриоту изучать язык.</p>
+              <span class="more">Подробнее →</span>
+            </button>
+            <button class="person reveal" type="button" data-id="pemisapan" data-cat="indigenous">
+              <span class="person-avatar side-sage" aria-hidden="true">П</span>
+              <h3>Пемисапан (Уингина)</h3>
+              <span class="role">Вождь секотанов</span>
+              <p class="short">Изменил отношение к англичанам после смерти брата и погиб в 1586 году.</p>
+              <span class="more">Подробнее →</span>
+            </button>
+            <button class="person reveal" type="button" data-id="powhatan" data-cat="indigenous">
+              <span class="person-avatar side-sage" aria-hidden="true">PW</span>
+              <h3>Поухатан</h3>
+              <span class="role">Вождь союза племён Чесапика</span>
+              <p class="short">Его земли изучали колонисты Джеймстауна, собиравшие сведения о роанокцах.</p>
+              <span class="more">Подробнее →</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="modal" id="person-dialog" aria-labelledby="person-body">
+      <button class="modal-close" id="person-close" type="button" aria-label="Закрыть">×</button>
+      <div class="modal-body" id="person-body"></div>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h4>CROATOAN</h4>
+            <p class="footer-note">Познавательный сайт о колонии Роанок (1585–1590). Факты опираются на источники XVI–XVII веков и современные исследования. Окончательного ответа на вопрос о судьбе колонистов пока нет.</p>
+          </div>
+          <div>
+            <h4>Разделы</h4>
+            <ul>
+              <li><a href="history.html">История колонии</a></li>
+              <li><a href="timeline.html">Хронология</a></li>
+              <li><a href="people.html">Участники</a></li>
+              <li><a href="theories.html">Теории</a></li>
+              <li><a href="evidence.html">Находки XXI века</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Ещё</h4>
+            <ul>
+              <li><a href="map.html">Интерактивная карта</a></li>
+              <li><a href="legends.html">Легенды и культура</a></li>
+              <li><a href="quiz.html">Викторина</a></li>
+              <li><a href="sources.html">Источники и FAQ</a></li>
+              <li><a href="index.html">Главная</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="copyright">
+          <span>© <span id="year">2026</span> CROATOAN. Учебно-познавательный проект.</span>
+          <span>Колония Роанок · Виргиния · 1587</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
