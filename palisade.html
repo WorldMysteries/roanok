@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Загадка палисада и «CROATOAN» · Музей Роанок</title>
+    <meta name="description" content="Интерактивная реконструкция вырезанной надписи CROATOAN и анализ условного кода эвакуации 1587 года." />
+    <link rel="stylesheet" href="./css/museum.css" />
+    <script src="./js/vendor/gsap.min.js" defer></script>
+    <script src="./js/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="./js/museum.js" defer></script>
+    <script src="./js/exhibits.js" defer></script>
+  </head>
+  <body>
+    <div class="museum-atmosphere" aria-hidden="true">
+      <div class="mist-layer"></div>
+      <div class="mist-layer mist-layer--secondary"></div>
+      <div class="vignette-overlay"></div>
+    </div>
+
+    <div id="page-curtain" class="page-curtain is-active" aria-hidden="true">
+      <span class="page-curtain__hall">Зал III</span>
+      <span class="page-curtain__title">Загадка «CROATOAN»</span>
+    </div>
+
+    <header class="museum-header">
+      <div class="museum-header__inner">
+        <a href="index.html" class="brand-mark" data-transition data-hall="Зал I" data-title="Вход в архив">Музей Роанок</a>
+
+        <nav class="primary-nav" aria-label="Разделы музея">
+          <a href="index.html" class="nav-link" data-transition data-hall="Зал I" data-title="Вход в архив">Экспозиция</a>
+          <a href="chronicle.html" class="nav-link" data-transition data-hall="Зал II" data-title="Хроника экспедиций">Хроника</a>
+          <a href="palisade.html" class="nav-link is-active" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»">«CROATOAN»</a>
+          <a href="archaeology.html" class="nav-link" data-transition data-hall="Зал IV" data-title="Археология XXI века">Археология XXI</a>
+          <a href="theories.html" class="nav-link" data-transition data-hall="Зал V" data-title="Гипотезы и следствие">Гипотезы</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="open-floorplan-btn" class="btn-primary">Путеводитель</button>
+          <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav-drawer">Меню</button>
+        </div>
+      </div>
+      <div id="scroll-progress" class="scroll-progress-bar" aria-hidden="true"></div>
+    </header>
+
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Мобильное меню">
+      <a href="index.html" class="mobile-nav-link" data-transition data-hall="Зал I" data-title="Вход в архив"><span>01. Экспозиция</span><span>→</span></a>
+      <a href="chronicle.html" class="mobile-nav-link" data-transition data-hall="Зал II" data-title="Хроника экспедиций"><span>02. Хроника экспедиций</span><span>→</span></a>
+      <a href="palisade.html" class="mobile-nav-link is-active" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»"><span>03. Загадка палисада</span><span>→</span></a>
+      <a href="archaeology.html" class="mobile-nav-link" data-transition data-hall="Зал IV" data-title="Археология XXI века"><span>04. Археология XXI века</span><span>→</span></a>
+      <a href="theories.html" class="mobile-nav-link" data-transition data-hall="Зал V" data-title="Гипотезы и следствие"><span>05. Гипотезы и следствие</span><span>→</span></a>
+    </nav>
+
+    <main>
+      <section class="hero-exhibit hero-exhibit--inner">
+        <div class="hero-exhibit__backdrop" data-parallax="14">
+          <img
+            src="src/assets/images/roanoke_palisade_hero_1796470929664.jpg"
+            alt="Столб палисада с вырезанным словом CROATOAN"
+            class="hero-exhibit__img"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        <div class="hero-exhibit__scrim" aria-hidden="true"></div>
+
+        <div class="container hero-exhibit__content">
+          <div class="kicker-meta">
+            <span class="accent-text">Зал III</span>
+            <span aria-hidden="true">·</span>
+            <span>Эпиграфическая лаборатория</span>
+            <span aria-hidden="true">·</span>
+            <span>Улика № 01</span>
+          </div>
+          <h1 class="display-title">Две надписи и отсутствующий крест</h1>
+          <p class="lead-prose">
+            Перед отплытием в Англию в августе 1587 года Джон Уайт договорился с колонистами о простом и надёжном коде: если они переберутся в другое место, то вырежут на дереве или столбе его название — и добавят сверху мальтийский крест, если уходили под угрозой.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="forensic-chamber reveal-block">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.75rem;">
+              <div>
+                <div class="kicker-meta"><span class="accent-text">Интерактивный стенд · Главный столб палисада</span></div>
+                <h2 class="section-heading" style="margin-bottom: 0;">Экспертиза резной надписи</h2>
+              </div>
+              <div class="filter-bar" role="tablist" aria-label="Режим осмотра столба">
+                <button type="button" class="filter-btn is-active" data-palisade-mode="raking">Косой свет фонаря</button>
+                <button type="button" class="filter-btn" data-palisade-mode="reconstruction">Незаконченная надпись «CRO»</button>
+                <button type="button" class="filter-btn" data-palisade-mode="distress">Проверка кода бедствия (+)</button>
+              </div>
+            </div>
+
+            <div id="palisade-canvas" class="palisade-canvas" data-mode="raking">
+              <div class="lantern-halo" aria-hidden="true"></div>
+              <div class="carved-timber-post">
+                <p id="carved-word-display" class="carved-word">CROATOAN</p>
+                <div id="carved-cross-slot" class="carved-cross-slot">
+                  <span>Знак мальтийского креста: не обнаружен</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="palisade-analysis-box" style="margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--border-hairline);" aria-live="polite">
+              <h3 id="palisade-analysis-title" class="subheading">Главный столб у входа в форт (высота около 1,5 м от земли)</h3>
+              <p id="palisade-analysis-text" class="body-prose" style="margin-top: 0.5rem;">
+                Слово вырезано крупными латинскими литерами («fair Roman letters») без спешки, на очищенной от коры древесине. К моменту возвращения Уайта палисад был возведён уже после его отплытия в 1587 году, что доказывает: колонисты некоторое время продолжали укреплять поселение.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface">
+        <div class="container">
+          <div class="reveal-block" style="margin-bottom: 2.25rem;">
+            <div class="kicker-meta"><span class="accent-text">Обстановка покинутого поселения</span></div>
+            <h2 class="section-heading">Что именно нашёл Джон Уайт внутри палисада</h2>
+          </div>
+
+          <div class="gallery-grid gallery-grid--3 reveal-block">
+            <article class="exhibit-card">
+              <div class="exhibit-card__body">
+                <div class="exhibit-card__meta">Наблюдение 01 · Постройки</div>
+                <h3 class="exhibit-card__title">Разобранные дома</h3>
+                <p class="exhibit-card__desc">Жилые постройки не были сожжены или разрушены. Стены и брёвна были аккуратно сняты — вероятно, для перевозки на лодках и строительства на новом месте.</p>
+              </div>
+            </article>
+
+            <article class="exhibit-card">
+              <div class="exhibit-card__body">
+                <div class="exhibit-card__meta">Наблюдение 02 · Тайники</div>
+                <h3 class="exhibit-card__title">Закопанные сундуки</h3>
+                <p class="exhibit-card__desc">Уайт откопал собственные зарытые сундуки: часть карт, книг в кожаных переплётах и доспехов была испорчена влагой и, по-видимому, вскрыта местными жителями уже после ухода англичан.</p>
+              </div>
+            </article>
+
+            <article class="exhibit-card">
+              <div class="exhibit-card__body">
+                <div class="exhibit-card__meta">Наблюдение 03 · Оборона</div>
+                <h3 class="exhibit-card__title">Оставшиеся чугунные бруски и орудия</h3>
+                <p class="exhibit-card__desc">Тяжёлые фальконеты, свинцовые чушки и якорь весом в сотни килограммов лежали в траве. Их оставили намеренно — колонисты двигались на лёгких лодках или пешком.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="hall-pagination" aria-label="Навигация между залами">
+      <div class="container hall-pagination__grid">
+        <a href="chronicle.html" class="btn-secondary" data-transition data-hall="Зал II" data-title="Хроника экспедиций">← Назад: Зал II</a>
+        <a href="archaeology.html" class="btn-primary" data-transition data-hall="Зал IV" data-title="Археология XXI века">Далее: Зал IV — Археология XXI века →</a>
+      </div>
+    </section>
+
+    <footer class="museum-footer">
+      <div class="container museum-footer__inner">
+        <div>Музей Роанок · Интерактивная историческая экспозиция «CROATOAN»</div>
+        <div class="footer-links">
+          <a href="index.html" data-transition data-hall="Зал I" data-title="Вход в архив">Экспозиция</a>
+          <a href="chronicle.html" data-transition data-hall="Зал II" data-title="Хроника экспедиций">Хроника</a>
+          <a href="palisade.html" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»">Палисад</a>
+          <a href="archaeology.html" data-transition data-hall="Зал IV" data-title="Археология XXI века">Археология</a>
+          <a href="theories.html" data-transition data-hall="Зал V" data-title="Гипотезы и следствие">Гипотезы</a>
+        </div>
+      </div>
+    </footer>
+
+    <div id="floorplan-modal" class="museum-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="floorplan-title">
+      <div class="museum-modal__dialog">
+        <div class="museum-modal__header">
+          <div>
+            <div class="kicker-meta"><span class="accent-text">Навигация по музею</span></div>
+            <h2 id="floorplan-title" class="subheading" style="margin-top: 0.35rem;">Путеводитель по залам экспозиции</h2>
+          </div>
+          <button type="button" class="modal-close-btn" data-close-modal aria-label="Закрыть путеводитель">Закрыть</button>
+        </div>
+        <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+          <a href="index.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал I" data-title="Вход в архив"><div class="exhibit-card__meta">Зал I · index.html</div><strong>Вход в архив и карта Внешних отмелей</strong></a>
+          <a href="chronicle.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал II" data-title="Хроника экспедиций"><div class="exhibit-card__meta">Зал II · chronicle.html</div><strong>Хроника экспедиций 1584–1590 и дневник Уайта</strong></a>
+          <a href="palisade.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»"><div class="exhibit-card__meta">Зал III · palisade.html</div><strong>Лаборатория палисада: слово «CROATOAN» и отсутствующий крест</strong></a>
+          <a href="archaeology.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал IV" data-title="Археология XXI века"><div class="exhibit-card__meta">Зал IV · archaeology.html</div><strong>Археология XXI века: Site X, Хаттерас и инфракрасная карта</strong></a>
+          <a href="theories.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал V" data-title="Гипотезы и следствие"><div class="exhibit-card__meta">Зал V · theories.html</div><strong>Пять гипотез, таблица улик и опрос посетителей</strong></a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

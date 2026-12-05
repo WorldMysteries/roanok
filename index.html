@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Музей Роанок · CROATOAN</title>
+    <meta name="description" content="Интерактивный музей истории пропавшей английской колонии Роанок (1587–1590) и археологических открытий XXI века." />
+    <meta property="og:title" content="Музей Роанок · CROATOAN" />
+    <meta property="og:description" content="Интерактивный музей истории пропавшей английской колонии Роанок (1587–1590) и археологических открытий XXI века." />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="./css/museum.css" />
+    <script src="./js/vendor/gsap.min.js" defer></script>
+    <script src="./js/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="./js/museum.js" defer></script>
+    <script src="./js/exhibits.js" defer></script>
+  </head>
+  <body>
+    <div class="museum-atmosphere" aria-hidden="true">
+      <div class="mist-layer"></div>
+      <div class="mist-layer mist-layer--secondary"></div>
+      <div class="vignette-overlay"></div>
+    </div>
+
+    <div id="page-curtain" class="page-curtain is-active" aria-hidden="true">
+      <span class="page-curtain__hall">Зал I</span>
+      <span class="page-curtain__title">Колония Роанок · 1587–1590</span>
+    </div>
+
+    <header class="museum-header">
+      <div class="museum-header__inner">
+        <a href="index.html" class="brand-mark" data-transition data-hall="Зал I" data-title="Вход в архив">Музей Роанок</a>
+
+        <nav class="primary-nav" aria-label="Разделы музея">
+          <a href="index.html" class="nav-link is-active" data-transition data-hall="Зал I" data-title="Вход в архив">Экспозиция</a>
+          <a href="chronicle.html" class="nav-link" data-transition data-hall="Зал II" data-title="Хроника экспедиций">Хроника</a>
+          <a href="palisade.html" class="nav-link" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»">«CROATOAN»</a>
+          <a href="archaeology.html" class="nav-link" data-transition data-hall="Зал IV" data-title="Археология XXI века">Археология XXI</a>
+          <a href="theories.html" class="nav-link" data-transition data-hall="Зал V" data-title="Гипотезы и следствие">Гипотезы</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="open-floorplan-btn" class="btn-primary">Путеводитель</button>
+          <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav-drawer">Меню</button>
+        </div>
+      </div>
+      <div id="scroll-progress" class="scroll-progress-bar" aria-hidden="true"></div>
+    </header>
+
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Мобильное меню">
+      <a href="index.html" class="mobile-nav-link is-active" data-transition data-hall="Зал I" data-title="Вход в архив"><span>01. Экспозиция</span><span>→</span></a>
+      <a href="chronicle.html" class="mobile-nav-link" data-transition data-hall="Зал II" data-title="Хроника экспедиций"><span>02. Хроника экспедиций</span><span>→</span></a>
+      <a href="palisade.html" class="mobile-nav-link" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»"><span>03. Загадка палисада</span><span>→</span></a>
+      <a href="archaeology.html" class="mobile-nav-link" data-transition data-hall="Зал IV" data-title="Археология XXI века"><span>04. Археология XXI века</span><span>→</span></a>
+      <a href="theories.html" class="mobile-nav-link" data-transition data-hall="Зал V" data-title="Гипотезы и следствие"><span>05. Гипотезы и следствие</span><span>→</span></a>
+    </nav>
+
+    <main>
+      <section class="hero-exhibit">
+        <div class="hero-exhibit__backdrop" data-parallax="16">
+          <img
+            src="src/assets/images/roanoke_palisade_hero_1796470929664.jpg"
+            alt="Ночной дубовый столб палисада на острове Роанок с вырезанным словом CROATOAN в свете фонаря"
+            class="hero-exhibit__img"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        <div class="hero-exhibit__scrim" aria-hidden="true"></div>
+
+        <div class="container hero-exhibit__content">
+          <div class="hero-grid">
+            <div>
+              <div class="kicker-meta">
+                <span class="accent-text">Зал I</span>
+                <span aria-hidden="true">·</span>
+                <span>Внешние отмели, Северная Каролина</span>
+                <span aria-hidden="true">·</span>
+                <span class="tabular">1587–1590</span>
+              </div>
+              <h1 class="display-title">Колония Роанок и тайна «CROATOAN»</h1>
+              <p class="lead-prose">
+                Летом 1587 года 115 английских поселенцев высадились на острове Роанок, чтобы основать первое постоянное владение короны в Новом Свете. Три года спустя, в августе 1590 года, губернатор Джон Уайт нашёл лишь разобранные дома и одно слово, вырезанное на дубовом столбе палисада.
+              </p>
+              <div class="hero-actions">
+                <a href="chronicle.html" class="btn-primary" data-transition data-hall="Зал II" data-title="Хроника экспедиций">Начать осмотр с хроники</a>
+                <a href="palisade.html" class="btn-secondary" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»">Исследовать надпись</a>
+              </div>
+            </div>
+
+            <aside class="curatorial-dossier" aria-label="Паспорт экспозиции">
+              <div class="kicker-meta">
+                <span class="accent-text">Архивная справка</span>
+                <span aria-hidden="true">·</span>
+                <span>Фонд № ROA-1587</span>
+              </div>
+              <dl>
+                <div class="dossier-row">
+                  <dt>Состав колонии</dt>
+                  <dd>115 человек</dd>
+                </div>
+                <div class="dossier-row">
+                  <dt>Период исчезновения</dt>
+                  <dd>1587 – 1590</dd>
+                </div>
+                <div class="dossier-row">
+                  <dt>Ключевая улика</dt>
+                  <dd>«CROATOAN»</dd>
+                </div>
+                <div class="dossier-row">
+                  <dt>Археология XXI в.</dt>
+                  <dd>Site X &amp; Хаттерас</dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="utility-strip" aria-label="Ключевые показатели экспозиции">
+        <div class="container">
+          <div class="kpi-grid">
+            <div class="kpi-cell">
+              <div class="kpi-value">115</div>
+              <div class="kpi-label">Мужчин, женщин и детей в экспедиции Джона Уайта</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-value">1 088</div>
+              <div class="kpi-label">Дней между отплытием Уайта и его возвращением к пустому форту</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-value">80 км</div>
+              <div class="kpi-label">Расстояние от Роанока до поселений Site X в глубине материка</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-value">2012–2024</div>
+              <div class="kpi-label">Новые раскопки в Берти и на острове Хаттерас</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="split-2col reveal-block">
+            <div>
+              <div class="kicker-meta">
+                <span class="accent-text">Кураторское введение</span>
+                <span aria-hidden="true">·</span>
+                <span>Первая английская драма в Америке</span>
+              </div>
+              <h2 class="section-heading">Не гибель среди руин, а тихая эвакуация без следа борьбы</h2>
+              <p class="body-prose drop-cap">
+                Вопреки популярному мифу о внезапном налёте или мистическом исчезновении, Джон Уайт в августе 1590 года обнаружил упорядоченно разобранную деревню. Дома были сняты с фундаментов, тяжёлые железные пушки и сундуки закопаны, а на палисаде не осталось мальтийского креста — условного знака бедствия, о котором колонисты договорились заранее.
+              </p>
+              <blockquote class="pull-quote">
+                <p class="pull-quote__text">«Я увидел вырезанные большими римскими буквами на столбе у самого входа буквы C-R-O-A-T-O-A-N, без какого-либо креста или знака беды...»</p>
+                <cite class="pull-quote__cite">— Из дневника губернатора Джона Уайта, 18 августа 1590 года</cite>
+              </blockquote>
+              <p class="body-prose">
+                В XXI веке инфракрасное сканирование карты Уайта 1585 года и раскопки фонда First Colony Foundation сместили фокус историков с загадки «исчезновения» на реальные маршруты переселения и культурной ассимиляции.
+              </p>
+            </div>
+
+            <div>
+              <figure>
+                <div class="media-frame media-frame--4x3" data-parallax="8">
+                  <img
+                    src="src/assets/images/white_expedition_map_1796470930901.jpg"
+                    alt="Карта побережья Вирджинии и отмелей Роанока 1585 года работы Джона Уайта"
+                    referrerpolicy="no-referrer"
+                  />
+                </div>
+                <figcaption class="figure-caption">Илл. 1 — Реконструкция рукописной карты побережья Вирджинии и Внешних отмелей (ок. 1585 г.).</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface">
+        <div class="container">
+          <div class="reveal-block" style="margin-bottom: 2.25rem;">
+            <div class="kicker-meta">
+              <span class="accent-text">Интерактивная картография</span>
+              <span aria-hidden="true">·</span>
+              <span>Заливы Албемарл и Памлико</span>
+            </div>
+            <h2 class="section-heading">Три точки на карте расследования</h2>
+            <p class="lead-prose">Выберите точку на схеме Внешних отмелей, чтобы изучить её роль в судьбе 115 колонистов и результаты современных раскопок.</p>
+          </div>
+
+          <div class="map-stage reveal-block">
+            <div class="cartography-board">
+              <div class="kicker-meta">
+                <span>Координаты сектора: 35°56′ с. ш. 75°42′ з. д.</span>
+              </div>
+              <svg class="cartography-svg" viewBox="0 0 640 360" role="img" aria-label="Интерактивная карта района Роанок, Хаттерас и Сайт Икс">
+                <rect x="0" y="0" width="640" height="360" fill="#0c1115" rx="6" />
+                <!-- Coastline & Albemarle / Pamlico Sounds -->
+                <path d="M 30 30 L 280 30 L 260 95 L 185 115 L 145 140 L 210 175 L 190 225 L 120 260 L 140 330 L 30 330 Z" fill="#172128" stroke="rgba(237,234,226,0.16)" stroke-width="1.2" />
+                <!-- Rivers inland -->
+                <path d="M 185 115 Q 130 90 75 65" fill="none" stroke="rgba(168,176,183,0.28)" stroke-width="2.5" />
+                <path d="M 185 115 Q 115 125 60 155" fill="none" stroke="rgba(168,176,183,0.28)" stroke-width="2" />
+                <!-- Outer Banks barrier islands -->
+                <path d="M 420 25 Q 465 95 495 160 Q 515 215 470 280 Q 435 315 395 340" fill="none" stroke="#c29b61" stroke-width="3" stroke-opacity="0.45" />
+                <!-- Roanoke Island -->
+                <ellipse cx="425" cy="128" rx="18" ry="26" fill="#23323b" stroke="rgba(237,234,226,0.35)" stroke-width="1.2" />
+                <!-- Migration Vectors -->
+                <path d="M 412 135 Q 305 140 165 118" fill="none" stroke="#3e6b5c" stroke-width="2" stroke-dasharray="6 5" />
+                <path d="M 432 152 Q 485 210 475 268" fill="none" stroke="#c29b61" stroke-width="2" stroke-dasharray="6 5" />
+
+                <!-- Labels -->
+                <text x="275" y="102" fill="#7c858e" font-family="JetBrains Mono, monospace" font-size="11">ЗАЛИВ АЛБЕМАРЛ</text>
+                <text x="275" y="248" fill="#7c858e" font-family="JetBrains Mono, monospace" font-size="11">ЗАЛИВ ПАМЛИКО</text>
+                <text x="515" y="135" fill="#7c858e" font-family="JetBrains Mono, monospace" font-size="11">АТЛАНТИЧЕСКИЙ ОКЕАН</text>
+
+                <!-- Pin 1: Roanoke -->
+                <g class="map-pin-btn is-selected" data-map-id="roanoke" tabindex="0" role="button" aria-label="Остров Роанок">
+                  <circle class="pin-ring" cx="425" cy="128" r="24" fill="rgba(194,155,97,0.18)" stroke="rgba(194,155,97,0.7)" stroke-width="1.5" />
+                  <circle cx="425" cy="128" r="5" fill="#c29b61" />
+                  <text x="454" y="124" fill="#edeae2" font-family="Manrope, sans-serif" font-size="12" font-weight="600">Остров Роанок</text>
+                </g>
+
+                <!-- Pin 2: Site X -->
+                <g class="map-pin-btn" data-map-id="sitex" tabindex="0" role="button" aria-label="Сайт Икс, округ Берти">
+                  <circle class="pin-ring" cx="155" cy="116" r="22" fill="rgba(62,107,92,0.18)" stroke="rgba(62,107,92,0.8)" stroke-width="1.5" />
+                  <circle cx="155" cy="116" r="5" fill="#6ea893" />
+                  <text x="72" y="100" fill="#edeae2" font-family="Manrope, sans-serif" font-size="12" font-weight="600">Site X (Берти)</text>
+                </g>
+
+                <!-- Pin 3: Croatoan / Hatteras -->
+                <g class="map-pin-btn" data-map-id="croatoan" tabindex="0" role="button" aria-label="Остров Кроатоан, ныне Хаттерас">
+                  <circle class="pin-ring" cx="472" cy="272" r="22" fill="rgba(194,155,97,0.12)" stroke="rgba(237,234,226,0.45)" stroke-width="1.5" />
+                  <circle cx="472" cy="272" r="5" fill="#edeae2" />
+                  <text x="330" y="286" fill="#edeae2" font-family="Manrope, sans-serif" font-size="12" font-weight="600">Остров Кроатоан (Хаттерас)</text>
+                </g>
+              </svg>
+              <div class="kicker-meta" style="margin-top: 0.75rem;">
+                <span>Схема маршрутов 1587–1590 гг. · Нажмите на маркер для справки</span>
+              </div>
+            </div>
+
+            <div id="map-detail-panel" class="map-detail-panel" aria-live="polite">
+              <div>
+                <div id="map-detail-kicker" class="kicker-meta">
+                  <span class="accent-text">Точка 01</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Форт-Рали</span>
+                </div>
+                <h3 id="map-detail-title" class="subheading" style="margin-top: 0.75rem;">Остров Роанок (поселение 1587 г.)</h3>
+                <p id="map-detail-desc" class="body-prose" style="margin-top: 0.75rem;">
+                  Исходный пункт экспедиции Джона Уайта. Именно здесь в 1587 году родилась Вирджиния Дэйр, а в августе 1590 года был обнаружен пустой палисад с вырезанным словом «CROATOAN».
+                </p>
+                <dl style="margin-top: 1.5rem;">
+                  <div class="dossier-row">
+                    <dt>Статус раскопок</dt>
+                    <dd id="map-detail-status">Форт-Рали (NPS)</dd>
+                  </div>
+                  <div class="dossier-row">
+                    <dt>Ключевые находки</dt>
+                    <dd id="map-detail-finds">Металлургия, сурьма, угли</dd>
+                  </div>
+                </dl>
+              </div>
+              <div style="margin-top: 1.5rem;">
+                <a id="map-detail-link" href="palisade.html" class="btn-secondary" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»">Перейти к экспонату →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="reveal-block" style="margin-bottom: 2.5rem;">
+            <div class="kicker-meta">
+              <span class="accent-text">Навигация по экспозиции</span>
+              <span aria-hidden="true">·</span>
+              <span>Четыре следующих зала музея</span>
+            </div>
+            <h2 class="section-heading">Маршрут исследования</h2>
+          </div>
+
+          <div class="gallery-grid reveal-block">
+            <article class="exhibit-card">
+              <div class="media-frame media-frame--16x9">
+                <img
+                  src="src/assets/images/lost_colony_shoreline_1796470930689.jpg"
+                  alt="Английский галеон XVI века на якоре у туманного берега острова Роанок"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="exhibit-card__body">
+                <div class="exhibit-card__meta">Зал II · 1584–1590 · Архив плаваний</div>
+                <h3 class="exhibit-card__title">Хроника экспедиций и судовые журналы</h3>
+                <p class="exhibit-card__desc">От разведки Амадаса и Барлоу до трагедии задержки из-за Испанской армады и возвращения Джона Уайта.</p>
+                <a href="chronicle.html" class="exhibit-card__link" data-transition data-hall="Зал II" data-title="Хроника экспедиций">Войти в Зал II →</a>
+              </div>
+            </article>
+
+            <article class="exhibit-card">
+              <div class="media-frame media-frame--16x9">
+                <img
+                  src="src/assets/images/roanoke_palisade_hero_1796470929664.jpg"
+                  alt="Вырезанное слово CROATOAN на дубовом столбе"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="exhibit-card__body">
+                <div class="exhibit-card__meta">Зал III · Эпиграфика · Реконструкция</div>
+                <h3 class="exhibit-card__title">Загадка палисада и «CROATOAN»</h3>
+                <p class="exhibit-card__desc">Интерактивный разбор двух надписей — «CRO» и «CROATOAN», значения отсутствующего мальтийского креста и следов плановой эвакуации.</p>
+                <a href="palisade.html" class="exhibit-card__link" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»">Войти в Зал III →</a>
+              </div>
+            </article>
+
+            <article class="exhibit-card">
+              <div class="media-frame media-frame--16x9">
+                <img
+                  src="src/assets/images/archaeology_excavation_site_1796470931467.jpg"
+                  alt="Археологический раскоп XXI века в Северной Каролине"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="exhibit-card__body">
+                <div class="exhibit-card__meta">Зал IV · Раскопки 2012–2024 · Каталог</div>
+                <h3 class="exhibit-card__title">Археология XXI века и артефакты</h3>
+                <p class="exhibit-card__desc">Инфракрасная тайна карты Уайта (La Virginea Pars), керамика Border Ware из Site X и перстень-печатка с острова Хаттерас.</p>
+                <a href="archaeology.html" class="exhibit-card__link" data-transition data-hall="Зал IV" data-title="Археология XXI века">Войти в Зал IV →</a>
+              </div>
+            </article>
+
+            <article class="exhibit-card">
+              <div class="media-frame media-frame--16x9">
+                <img
+                  src="src/assets/images/la_virginea_infrared_1796470932144.jpg"
+                  alt="Инфракрасное сканирование карты 1585 года с проступающим символом форта"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="exhibit-card__body">
+                <div class="exhibit-card__meta">Зал V · Сравнительный анализ · Следствие</div>
+                <h3 class="exhibit-card__title">Пять гипотез и вердикт посетителя</h3>
+                <p class="exhibit-card__desc">Сопоставление улик, данных дендрохронологии о великой засухе 1587–1589 гг. и современной теории разделения колонии.</p>
+                <a href="theories.html" class="exhibit-card__link" data-transition data-hall="Зал V" data-title="Гипотезы и следствие">Войти в Зал V →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="hall-pagination" aria-label="Переход к следующему залу">
+      <div class="container hall-pagination__grid">
+        <div>
+          <div class="kicker-meta"><span>Завершён Зал I</span></div>
+          <div class="subheading" style="margin-top: 0.35rem;">Далее: Зал II — Хроника экспедиций (1584–1590)</div>
+        </div>
+        <a href="chronicle.html" class="btn-primary" data-transition data-hall="Зал II" data-title="Хроника экспедиций">Перейти в Зал II →</a>
+      </div>
+    </section>
+
+    <footer class="museum-footer">
+      <div class="container museum-footer__inner">
+        <div>Музей Роанок · Интерактивная историческая экспозиция «CROATOAN»</div>
+        <div class="footer-links">
+          <a href="index.html" data-transition data-hall="Зал I" data-title="Вход в архив">Экспозиция</a>
+          <a href="chronicle.html" data-transition data-hall="Зал II" data-title="Хроника экспедиций">Хроника</a>
+          <a href="palisade.html" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»">Палисад</a>
+          <a href="archaeology.html" data-transition data-hall="Зал IV" data-title="Археология XXI века">Археология</a>
+          <a href="theories.html" data-transition data-hall="Зал V" data-title="Гипотезы и следствие">Гипотезы</a>
+        </div>
+      </div>
+    </footer>
+
+    <div id="floorplan-modal" class="museum-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="floorplan-title">
+      <div class="museum-modal__dialog">
+        <div class="museum-modal__header">
+          <div>
+            <div class="kicker-meta"><span class="accent-text">Навигация по музею</span></div>
+            <h2 id="floorplan-title" class="subheading" style="margin-top: 0.35rem;">Путеводитель по залам экспозиции</h2>
+          </div>
+          <button type="button" class="modal-close-btn" data-close-modal aria-label="Закрыть путеводитель">Закрыть</button>
+        </div>
+        <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+          <a href="index.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал I" data-title="Вход в архив">
+            <div class="exhibit-card__meta">Зал I · index.html</div>
+            <strong>Вход в архив и карта Внешних отмелей</strong>
+          </a>
+          <a href="chronicle.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал II" data-title="Хроника экспедиций">
+            <div class="exhibit-card__meta">Зал II · chronicle.html</div>
+            <strong>Хроника экспедиций 1584–1590 и дневник Уайта</strong>
+          </a>
+          <a href="palisade.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»">
+            <div class="exhibit-card__meta">Зал III · palisade.html</div>
+            <strong>Лаборатория палисада: слово «CROATOAN» и отсутствующий крест</strong>
+          </a>
+          <a href="archaeology.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал IV" data-title="Археология XXI века">
+            <div class="exhibit-card__meta">Зал IV · archaeology.html</div>
+            <strong>Археология XXI века: Site X, Хаттерас и инфракрасная карта</strong>
+          </a>
+          <a href="theories.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал V" data-title="Гипотезы и следствие">
+            <div class="exhibit-card__meta">Зал V · theories.html</div>
+            <strong>Пять гипотез, таблица улик и опрос посетителей</strong>
+          </a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

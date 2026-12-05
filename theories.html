@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Гипотезы и Следствие · Музей Роанок</title>
+    <meta name="description" content="Сравнительный анализ пяти исторических версий исчезновения колонии Роанок: ассимиляция, Site X, засуха 1587–1589 гг. и вердикт посетителя." />
+    <link rel="stylesheet" href="./css/museum.css" />
+    <script src="./js/vendor/gsap.min.js" defer></script>
+    <script src="./js/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="./js/museum.js" defer></script>
+    <script src="./js/exhibits.js" defer></script>
+  </head>
+  <body>
+    <div class="museum-atmosphere" aria-hidden="true">
+      <div class="mist-layer"></div>
+      <div class="mist-layer mist-layer--secondary"></div>
+      <div class="vignette-overlay"></div>
+    </div>
+
+    <div id="page-curtain" class="page-curtain is-active" aria-hidden="true">
+      <span class="page-curtain__hall">Зал V</span>
+      <span class="page-curtain__title">Гипотезы и следствие</span>
+    </div>
+
+    <header class="museum-header">
+      <div class="museum-header__inner">
+        <a href="index.html" class="brand-mark" data-transition data-hall="Зал I" data-title="Вход в архив">Музей Роанок</a>
+
+        <nav class="primary-nav" aria-label="Разделы музея">
+          <a href="index.html" class="nav-link" data-transition data-hall="Зал I" data-title="Вход в архив">Экспозиция</a>
+          <a href="chronicle.html" class="nav-link" data-transition data-hall="Зал II" data-title="Хроника экспедиций">Хроника</a>
+          <a href="palisade.html" class="nav-link" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»">«CROATOAN»</a>
+          <a href="archaeology.html" class="nav-link" data-transition data-hall="Зал IV" data-title="Археология XXI века">Археология XXI</a>
+          <a href="theories.html" class="nav-link is-active" data-transition data-hall="Зал V" data-title="Гипотезы и следствие">Гипотезы</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="open-floorplan-btn" class="btn-primary">Путеводитель</button>
+          <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav-drawer">Меню</button>
+        </div>
+      </div>
+      <div id="scroll-progress" class="scroll-progress-bar" aria-hidden="true"></div>
+    </header>
+
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Мобильное меню">
+      <a href="index.html" class="mobile-nav-link" data-transition data-hall="Зал I" data-title="Вход в архив"><span>01. Экспозиция</span><span>→</span></a>
+      <a href="chronicle.html" class="mobile-nav-link" data-transition data-hall="Зал II" data-title="Хроника экспедиций"><span>02. Хроника экспедиций</span><span>→</span></a>
+      <a href="palisade.html" class="mobile-nav-link" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»"><span>03. Загадка палисада</span><span>→</span></a>
+      <a href="archaeology.html" class="mobile-nav-link" data-transition data-hall="Зал IV" data-title="Археология XXI века"><span>04. Археология XXI века</span><span>→</span></a>
+      <a href="theories.html" class="mobile-nav-link is-active" data-transition data-hall="Зал V" data-title="Гипотезы и следствие"><span>05. Гипотезы и следствие</span><span>→</span></a>
+    </nav>
+
+    <main>
+      <section class="hero-exhibit hero-exhibit--inner">
+        <div class="hero-exhibit__backdrop" data-parallax="14">
+          <img
+            src="src/assets/images/la_virginea_infrared_1796470932144.jpg"
+            alt="Карта побережья и инфракрасный анализ маршрутов колонии Роанок"
+            class="hero-exhibit__img"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        <div class="hero-exhibit__scrim" aria-hidden="true"></div>
+
+        <div class="container hero-exhibit__content">
+          <div class="kicker-meta">
+            <span class="accent-text">Зал V</span>
+            <span aria-hidden="true">·</span>
+            <span>Заключительная галерея</span>
+            <span aria-hidden="true">·</span>
+            <span>Дело открыто</span>
+          </div>
+          <h1 class="display-title">Пять версий судьбы пропавшей колонии</h1>
+          <p class="lead-prose">
+            Окончательной разгадки до сих пор нет, однако климатология, инфракрасная картография и археология XXI века позволяют отделить научные гипотезы от мифов XIX столетия.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="split-2col reveal-block">
+            <div class="theory-tabs" role="tablist" aria-label="Исторические гипотезы">
+              <button type="button" class="theory-tab-btn is-active" data-theory-id="split">
+                <span class="theory-tab-btn__code">Версия 01 · Ведущий консенсус XXI века</span>
+                <span class="theory-tab-btn__name">Разделение колонии: Хаттерас и Site X</span>
+              </button>
+              <button type="button" class="theory-tab-btn" data-theory-id="croatoan">
+                <span class="theory-tab-btn__code">Версия 02 · Прямая трактовка надписи</span>
+                <span class="theory-tab-btn__name">Переход на остров Кроатоан и ассимиляция</span>
+              </button>
+              <button type="button" class="theory-tab-btn" data-theory-id="drought">
+                <span class="theory-tab-btn__code">Версия 03 · Дендрохронология</span>
+                <span class="theory-tab-btn__name">Великая засуха 1587–1589 годов</span>
+              </button>
+              <button type="button" class="theory-tab-btn" data-theory-id="spanish">
+                <span class="theory-tab-btn__code">Версия 04 · Военно-морская гипотеза</span>
+                <span class="theory-tab-btn__name">Попытка отплыть в Англию или рейд Испании</span>
+              </button>
+              <button type="button" class="theory-tab-btn" data-theory-id="powhatan">
+                <span class="theory-tab-btn__code">Версия 05 · Свидетельство Джеймстауна</span>
+                <span class="theory-tab-btn__name">Столкновение на севере с конфедерацией Поухатана</span>
+              </button>
+            </div>
+
+            <div id="theory-detail-card" class="curatorial-dossier" aria-live="polite">
+              <div class="kicker-meta">
+                <span class="accent-text" id="theory-code">Версия 01</span>
+                <span aria-hidden="true">·</span>
+                <span id="theory-status">Высокая археологическая поддержка</span>
+              </div>
+              <h2 id="theory-title" class="section-heading" style="margin-top: 0.65rem;">Разделение колонии: Хаттерас и Site X</h2>
+              <p id="theory-summary" class="body-prose">
+                Поскольку 115 человек не могли прокормиться в одной точке во время засухи, колонисты могли разделиться: небольшая группа ушла к дружественному племени кроатоан на Хаттерас (оставив слово на палисаде), а основная часть поднялась по заливу Албемарл на запад — в округ Берти (Site X).
+              </p>
+
+              <div class="evidence-grid">
+                <div class="evidence-col evidence-col--pro">
+                  <h4>Подтверждающие улики</h4>
+                  <ul id="theory-pros" class="evidence-list">
+                    <li>Английская керамика конца XVI века найдена одновременно и на Хаттерасе, и на Site X.</li>
+                    <li>Скрытый символ форта на карте Уайта указывает прямо на район Site X.</li>
+                    <li>Отсутствие мальтийского креста подтверждает плановый мирный уход.</li>
+                  </ul>
+                </div>
+                <div class="evidence-col evidence-col--con">
+                  <h4>Возражения и пробелы</h4>
+                  <ul id="theory-cons" class="evidence-list">
+                    <li>Пока не найдены погребения европейцев XVI века ни на одном из участков.</li>
+                    <li>Деревянные постройки на Site X не полностью локализованы.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface">
+        <div class="container">
+          <div class="split-2col reveal-block">
+            <div>
+              <div class="kicker-meta"><span class="accent-text">Голос посетителя · Книга мнений</span></div>
+              <h2 class="section-heading">Какая версия кажется вам наиболее убедительной?</h2>
+              <p class="body-prose">
+                Выберите наиболее обоснованную, на ваш взгляд, гипотезу. Ваш голос сохраняется локально в браузере и обновляет распределение мнений посетителей музея.
+              </p>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem;">
+                <button type="button" class="btn-secondary" data-vote-id="split">Разделение (Site X + Хаттерас)</button>
+                <button type="button" class="btn-secondary" data-vote-id="croatoan">Полный уход на Кроатоан</button>
+                <button type="button" class="btn-secondary" data-vote-id="drought">Гибель от засухи и голода</button>
+                <button type="button" class="btn-secondary" data-vote-id="spanish">Море / Испанский флот</button>
+              </div>
+              <p id="poll-feedback" class="kicker-meta" style="margin-top: 1rem; color: var(--accent-brass);" aria-live="polite"></p>
+            </div>
+
+            <div class="curatorial-dossier" id="poll-results">
+              <div class="kicker-meta"><span class="accent-text">Текущее распределение оценок</span></div>
+              <div id="poll-bars-container" style="margin-top: 1.25rem; display: flex; flex-direction: column; gap: 1rem;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="hall-pagination" aria-label="Навигация между залами">
+      <div class="container hall-pagination__grid">
+        <a href="archaeology.html" class="btn-secondary" data-transition data-hall="Зал IV" data-title="Археология XXI века">← Назад: Зал IV</a>
+        <a href="index.html" class="btn-primary" data-transition data-hall="Зал I" data-title="Вход в архив">Вернуться в Зал I (Начало осмотра)</a>
+      </div>
+    </section>
+
+    <footer class="museum-footer">
+      <div class="container museum-footer__inner">
+        <div>Музей Роанок · Интерактивная историческая экспозиция «CROATOAN»</div>
+        <div class="footer-links">
+          <a href="index.html" data-transition data-hall="Зал I" data-title="Вход в архив">Экспозиция</a>
+          <a href="chronicle.html" data-transition data-hall="Зал II" data-title="Хроника экспедиций">Хроника</a>
+          <a href="palisade.html" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»">Палисад</a>
+          <a href="archaeology.html" data-transition data-hall="Зал IV" data-title="Археология XXI века">Археология</a>
+          <a href="theories.html" data-transition data-hall="Зал V" data-title="Гипотезы и следствие">Гипотезы</a>
+        </div>
+      </div>
+    </footer>
+
+    <div id="floorplan-modal" class="museum-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="floorplan-title">
+      <div class="museum-modal__dialog">
+        <div class="museum-modal__header">
+          <div>
+            <div class="kicker-meta"><span class="accent-text">Навигация по музею</span></div>
+            <h2 id="floorplan-title" class="subheading" style="margin-top: 0.35rem;">Путеводитель по залам экспозиции</h2>
+          </div>
+          <button type="button" class="modal-close-btn" data-close-modal aria-label="Закрыть путеводитель">Закрыть</button>
+        </div>
+        <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+          <a href="index.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал I" data-title="Вход в архив"><div class="exhibit-card__meta">Зал I · index.html</div><strong>Вход в архив и карта Внешних отмелей</strong></a>
+          <a href="chronicle.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал II" data-title="Хроника экспедиций"><div class="exhibit-card__meta">Зал II · chronicle.html</div><strong>Хроника экспедиций 1584–1590 и дневник Уайта</strong></a>
+          <a href="palisade.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»"><div class="exhibit-card__meta">Зал III · palisade.html</div><strong>Лаборатория палисада: слово «CROATOAN» и отсутствующий крест</strong></a>
+          <a href="archaeology.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал IV" data-title="Археология XXI века"><div class="exhibit-card__meta">Зал IV · archaeology.html</div><strong>Археология XXI века: Site X, Хаттерас и инфракрасная карта</strong></a>
+          <a href="theories.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал V" data-title="Гипотезы и следствие"><div class="exhibit-card__meta">Зал V · theories.html</div><strong>Пять гипотез, таблица улик и опрос посетителей</strong></a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Хроника экспедиций (1584–1590) · Музей Роанок</title>
+    <meta name="description" content="Хронология английских экспедиций к острову Роанок, рождение Вирджинии Дэйр и возвращение Джона Уайта в 1590 году." />
+    <link rel="stylesheet" href="./css/museum.css" />
+    <script src="./js/vendor/gsap.min.js" defer></script>
+    <script src="./js/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="./js/museum.js" defer></script>
+    <script src="./js/exhibits.js" defer></script>
+  </head>
+  <body>
+    <div class="museum-atmosphere" aria-hidden="true">
+      <div class="mist-layer"></div>
+      <div class="mist-layer mist-layer--secondary"></div>
+      <div class="vignette-overlay"></div>
+    </div>
+
+    <div id="page-curtain" class="page-curtain is-active" aria-hidden="true">
+      <span class="page-curtain__hall">Зал II</span>
+      <span class="page-curtain__title">Хроника экспедиций</span>
+    </div>
+
+    <header class="museum-header">
+      <div class="museum-header__inner">
+        <a href="index.html" class="brand-mark" data-transition data-hall="Зал I" data-title="Вход в архив">Музей Роанок</a>
+
+        <nav class="primary-nav" aria-label="Разделы музея">
+          <a href="index.html" class="nav-link" data-transition data-hall="Зал I" data-title="Вход в архив">Экспозиция</a>
+          <a href="chronicle.html" class="nav-link is-active" data-transition data-hall="Зал II" data-title="Хроника экспедиций">Хроника</a>
+          <a href="palisade.html" class="nav-link" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»">«CROATOAN»</a>
+          <a href="archaeology.html" class="nav-link" data-transition data-hall="Зал IV" data-title="Археология XXI века">Археология XXI</a>
+          <a href="theories.html" class="nav-link" data-transition data-hall="Зал V" data-title="Гипотезы и следствие">Гипотезы</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="open-floorplan-btn" class="btn-primary">Путеводитель</button>
+          <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav-drawer">Меню</button>
+        </div>
+      </div>
+      <div id="scroll-progress" class="scroll-progress-bar" aria-hidden="true"></div>
+    </header>
+
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Мобильное меню">
+      <a href="index.html" class="mobile-nav-link" data-transition data-hall="Зал I" data-title="Вход в архив"><span>01. Экспозиция</span><span>→</span></a>
+      <a href="chronicle.html" class="mobile-nav-link is-active" data-transition data-hall="Зал II" data-title="Хроника экспедиций"><span>02. Хроника экспедиций</span><span>→</span></a>
+      <a href="palisade.html" class="mobile-nav-link" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»"><span>03. Загадка палисада</span><span>→</span></a>
+      <a href="archaeology.html" class="mobile-nav-link" data-transition data-hall="Зал IV" data-title="Археология XXI века"><span>04. Археология XXI века</span><span>→</span></a>
+      <a href="theories.html" class="mobile-nav-link" data-transition data-hall="Зал V" data-title="Гипотезы и следствие"><span>05. Гипотезы и следствие</span><span>→</span></a>
+    </nav>
+
+    <main>
+      <section class="hero-exhibit hero-exhibit--inner">
+        <div class="hero-exhibit__backdrop" data-parallax="14">
+          <img
+            src="src/assets/images/lost_colony_shoreline_1796470930689.jpg"
+            alt="Английский парусник у лесистого берега Внешних отмелей на закате"
+            class="hero-exhibit__img"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        <div class="hero-exhibit__scrim" aria-hidden="true"></div>
+
+        <div class="container hero-exhibit__content">
+          <div class="kicker-meta">
+            <span class="accent-text">Зал II</span>
+            <span aria-hidden="true">·</span>
+            <span>Архив морских экспедиций Уолтера Рэли</span>
+            <span aria-hidden="true">·</span>
+            <span class="tabular">1584–1590</span>
+          </div>
+          <h1 class="display-title">От первых парусов до тишины 1590 года</h1>
+          <p class="lead-prose">
+            Колония 1587 года была не первой попыткой закрепиться на Роаноке. Чтобы понять, почему поселенцы ушли, необходимо проследить конфликты, нехватку продовольствия и войну с Испанией, отрезавшую их от Англии на три долгих года.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="reveal-block" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2.5rem;">
+            <div>
+              <div class="kicker-meta"><span class="accent-text">Интерактивная лента времени</span></div>
+              <h2 class="section-heading" style="margin-bottom: 0;">Этапы колонизации</h2>
+            </div>
+            <div class="filter-bar" role="tablist" aria-label="Фильтр этапов хроники">
+              <button type="button" class="filter-btn is-active" data-chronicle-filter="all">Все события (1584–1590)</button>
+              <button type="button" class="filter-btn" data-chronicle-filter="early">1584–1586: Разведка и форт</button>
+              <button type="button" class="filter-btn" data-chronicle-filter="colony">1587: Гражданская колония</button>
+              <button type="button" class="filter-btn" data-chronicle-filter="return">1588–1590: Блокада и поиски</button>
+            </div>
+          </div>
+
+          <div id="chronicle-timeline" class="timeline-list">
+            <article class="timeline-item reveal-block" data-era="early">
+              <div>
+                <div class="timeline-year">1584</div>
+                <div class="timeline-subdate">Апрель – Сентябрь</div>
+              </div>
+              <div>
+                <div class="kicker-meta"><span>Экспедиция Амадаса и Барлоу</span></div>
+                <h3 class="subheading" style="margin-top: 0.4rem;">Первая разведка по патенту сэра Уолтера Рэли</h3>
+                <p class="body-prose">
+                  Капитаны Филип Амадас и Артур Барлоу достигают Внешних отмелей и устанавливают дружественный контакт с народом секотан. В Англию они привозят двух индейцев — Мантео из племени кроатоан и Ванчесе, ставших переводчиками и проводниками следующих рейсов.
+                </p>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal-block" data-era="early">
+              <div>
+                <div class="timeline-year">1585</div>
+                <div class="timeline-subdate">Июнь 1585 – Июнь 1586</div>
+              </div>
+              <div>
+                <div class="kicker-meta"><span>Военный гарнизон Ральфа Лейна</span></div>
+                <h3 class="subheading" style="margin-top: 0.4rem;">Постройка земляного форта и разрыв с секотанами</h3>
+                <p class="body-prose">
+                  Около 108 солдат и учёных (включая картографа Джона Уайта и математика Томаса Хэрриота) возводят укрепление на севере Роанока. Суровая зима и реквизиция кукурузы приводят к вооружённому конфликту и гибели вождя Уингины. В июне 1586 года флот Фрэнсиса Дрейка эвакуирует выживших обратно в Англию.
+                </p>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal-block" data-era="colony">
+              <div>
+                <div class="timeline-year">1587</div>
+                <div class="timeline-subdate">22 июля – 27 августа</div>
+              </div>
+              <div>
+                <div class="kicker-meta"><span>Экспедиция Джона Уайта · 115 поселенцев</span></div>
+                <h3 class="subheading" style="margin-top: 0.4rem;">Прибытие семей и рождение Вирджинии Дэйр</h3>
+                <p class="body-prose">
+                  На этот раз в Америку отправляются семьи с женщинами и детьми — не на Роанок, а в Чесапикский залив. Однако капитан Симон Фернандес отказывается везти их дальше и высаживает на Роаноке. 18 августа 1587 года у дочери губернатора Элеоноры Дэйр рождается девочка Вирджиния — первый английский ребёнок в Новом Свете. Девять дней спустя Уайт уплывает в Англию за провиантом.
+                </p>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal-block" data-era="return">
+              <div>
+                <div class="timeline-year">1588</div>
+                <div class="timeline-subdate">Весна – Лето</div>
+              </div>
+              <div>
+                <div class="kicker-meta"><span>Непобедимая армада</span></div>
+                <h3 class="subheading" style="margin-top: 0.4rem;">Королевский запрет на выход кораблей из портов</h3>
+                <p class="body-prose">
+                  Война Англии с Испанией перечёркивает планы спасения. Королева Елизавета I реквизирует все мореходные суда для отражения Испанской армады. Попытка Уайта прорваться к Роаноку на двух малых пинасах срывается после нападения французских каперов.
+                </p>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal-block" data-era="return">
+              <div>
+                <div class="timeline-year">1590</div>
+                <div class="timeline-subdate">18 августа</div>
+              </div>
+              <div>
+                <div class="kicker-meta"><span>Флагман «Hopewell» · День трёхлетия Вирджинии Дэйр</span></div>
+                <h3 class="subheading" style="margin-top: 0.4rem;">Пустой берег и слово на столбе</h3>
+                <p class="body-prose">
+                  Лишь через три года Джон Уайт находит попутное каперское судно и достигает Роанока. Увидев дым над островом, он спешит на берег, но застаёт пустое, заросшее травой поселение. На дереве вырезано «CRO», а на главном столбе палисада — «CROATOAN». Надвигающийся шторм не позволяет кораблям доплыть до острова Кроатоан.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface">
+        <div class="container">
+          <div class="split-2col reveal-block">
+            <div>
+              <div class="kicker-meta"><span class="accent-text">Первоисточник · Читальный зал</span></div>
+              <h2 class="section-heading">Судовой журнал 18 августа 1590 года</h2>
+              <p class="body-prose">
+                Выберите фрагмент отчёта Джона Уайта (опубликованного Ричардом Хаклюйтом в 1598–1600 гг.), чтобы изучить подлинные наблюдения очевидца.
+              </p>
+              <div class="filter-bar" style="margin-top: 1.5rem;" role="tablist" aria-label="Фрагменты дневника Уайта">
+                <button type="button" class="filter-btn is-active" data-log-id="smoke">Дым над лесом</button>
+                <button type="button" class="filter-btn" data-log-id="palisade">У палисада</button>
+                <button type="button" class="filter-btn" data-log-id="chests">Выкопанные сундуки</button>
+              </div>
+            </div>
+
+            <div class="curatorial-dossier" id="ship-log-reader" aria-live="polite">
+              <div class="kicker-meta">
+                <span class="accent-text" id="log-date">17 августа 1590 г.</span>
+                <span aria-hidden="true">·</span>
+                <span id="log-source">Хаклюйт, т. III</span>
+              </div>
+              <blockquote class="pull-quote" style="margin: 1.25rem 0; padding: 1.25rem 0;">
+                <p id="log-quote" class="pull-quote__text" style="font-size: 1.35rem;">
+                  «Мы увидели большой столб дыма, поднимавшийся на острове Роанок возле того места, где я оставил наших людей в 1587 году. Это наполнило нас немалой надеждой застать их в добром здравии...»
+                </p>
+              </blockquote>
+              <p id="log-note" class="body-prose" style="font-size: 0.92rem;">
+                Примечание куратора: Уайт и моряки всю ночь гребли к берегу, трубя в горн и распевая английские песни, но к утру оказалось, что дым шёл от лесного пожара, а не от костров поселения.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="hall-pagination" aria-label="Навигация между залами">
+      <div class="container hall-pagination__grid">
+        <a href="index.html" class="btn-secondary" data-transition data-hall="Зал I" data-title="Вход в архив">← Назад: Зал I</a>
+        <a href="palisade.html" class="btn-primary" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»">Далее: Зал III — Загадка палисада →</a>
+      </div>
+    </section>
+
+    <footer class="museum-footer">
+      <div class="container museum-footer__inner">
+        <div>Музей Роанок · Интерактивная историческая экспозиция «CROATOAN»</div>
+        <div class="footer-links">
+          <a href="index.html" data-transition data-hall="Зал I" data-title="Вход в архив">Экспозиция</a>
+          <a href="chronicle.html" data-transition data-hall="Зал II" data-title="Хроника экспедиций">Хроника</a>
+          <a href="palisade.html" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»">Палисад</a>
+          <a href="archaeology.html" data-transition data-hall="Зал IV" data-title="Археология XXI века">Археология</a>
+          <a href="theories.html" data-transition data-hall="Зал V" data-title="Гипотезы и следствие">Гипотезы</a>
+        </div>
+      </div>
+    </footer>
+
+    <div id="floorplan-modal" class="museum-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="floorplan-title">
+      <div class="museum-modal__dialog">
+        <div class="museum-modal__header">
+          <div>
+            <div class="kicker-meta"><span class="accent-text">Навигация по музею</span></div>
+            <h2 id="floorplan-title" class="subheading" style="margin-top: 0.35rem;">Путеводитель по залам экспозиции</h2>
+          </div>
+          <button type="button" class="modal-close-btn" data-close-modal aria-label="Закрыть путеводитель">Закрыть</button>
+        </div>
+        <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+          <a href="index.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал I" data-title="Вход в архив"><div class="exhibit-card__meta">Зал I · index.html</div><strong>Вход в архив и карта Внешних отмелей</strong></a>
+          <a href="chronicle.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал II" data-title="Хроника экспедиций"><div class="exhibit-card__meta">Зал II · chronicle.html</div><strong>Хроника экспедиций 1584–1590 и дневник Уайта</strong></a>
+          <a href="palisade.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»"><div class="exhibit-card__meta">Зал III · palisade.html</div><strong>Лаборатория палисада: слово «CROATOAN» и отсутствующий крест</strong></a>
+          <a href="archaeology.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал IV" data-title="Археология XXI века"><div class="exhibit-card__meta">Зал IV · archaeology.html</div><strong>Археология XXI века: Site X, Хаттерас и инфракрасная карта</strong></a>
+          <a href="theories.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал V" data-title="Гипотезы и следствие"><div class="exhibit-card__meta">Зал V · theories.html</div><strong>Пять гипотез, таблица улик и опрос посетителей</strong></a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

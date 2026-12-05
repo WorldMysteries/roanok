@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Археология XXI века и Артефакты · Музей Роанок</title>
+    <meta name="description" content="Свежие археологические открытия XXI века на участке Site X (округ Берти), острове Хаттерас и инфракрасный анализ карты Джона Уайта." />
+    <link rel="stylesheet" href="./css/museum.css" />
+    <script src="./js/vendor/gsap.min.js" defer></script>
+    <script src="./js/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="./js/museum.js" defer></script>
+    <script src="./js/exhibits.js" defer></script>
+  </head>
+  <body>
+    <div class="museum-atmosphere" aria-hidden="true">
+      <div class="mist-layer"></div>
+      <div class="mist-layer mist-layer--secondary"></div>
+      <div class="vignette-overlay"></div>
+    </div>
+
+    <div id="page-curtain" class="page-curtain is-active" aria-hidden="true">
+      <span class="page-curtain__hall">Зал IV</span>
+      <span class="page-curtain__title">Археология XXI века</span>
+    </div>
+
+    <header class="museum-header">
+      <div class="museum-header__inner">
+        <a href="index.html" class="brand-mark" data-transition data-hall="Зал I" data-title="Вход в архив">Музей Роанок</a>
+
+        <nav class="primary-nav" aria-label="Разделы музея">
+          <a href="index.html" class="nav-link" data-transition data-hall="Зал I" data-title="Вход в архив">Экспозиция</a>
+          <a href="chronicle.html" class="nav-link" data-transition data-hall="Зал II" data-title="Хроника экспедиций">Хроника</a>
+          <a href="palisade.html" class="nav-link" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»">«CROATOAN»</a>
+          <a href="archaeology.html" class="nav-link is-active" data-transition data-hall="Зал IV" data-title="Археология XXI века">Археология XXI</a>
+          <a href="theories.html" class="nav-link" data-transition data-hall="Зал V" data-title="Гипотезы и следствие">Гипотезы</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="open-floorplan-btn" class="btn-primary">Путеводитель</button>
+          <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav-drawer">Меню</button>
+        </div>
+      </div>
+      <div id="scroll-progress" class="scroll-progress-bar" aria-hidden="true"></div>
+    </header>
+
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Мобильное меню">
+      <a href="index.html" class="mobile-nav-link" data-transition data-hall="Зал I" data-title="Вход в архив"><span>01. Экспозиция</span><span>→</span></a>
+      <a href="chronicle.html" class="mobile-nav-link" data-transition data-hall="Зал II" data-title="Хроника экспедиций"><span>02. Хроника экспедиций</span><span>→</span></a>
+      <a href="palisade.html" class="mobile-nav-link" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»"><span>03. Загадка палисада</span><span>→</span></a>
+      <a href="archaeology.html" class="mobile-nav-link is-active" data-transition data-hall="Зал IV" data-title="Археология XXI века"><span>04. Археология XXI века</span><span>→</span></a>
+      <a href="theories.html" class="mobile-nav-link" data-transition data-hall="Зал V" data-title="Гипотезы и следствие"><span>05. Гипотезы и следствие</span><span>→</span></a>
+    </nav>
+
+    <main>
+      <section class="hero-exhibit hero-exhibit--inner">
+        <div class="hero-exhibit__backdrop" data-parallax="14">
+          <img
+            src="src/assets/images/archaeology_excavation_site_1796470931467.jpg"
+            alt="Археологический раскоп с керамическими фрагментами XVI века"
+            class="hero-exhibit__img"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        <div class="hero-exhibit__scrim" aria-hidden="true"></div>
+
+        <div class="container hero-exhibit__content">
+          <div class="kicker-meta">
+            <span class="accent-text">Зал IV</span>
+            <span aria-hidden="true">·</span>
+            <span>Открытия 2012–2024 годов</span>
+            <span aria-hidden="true">·</span>
+            <span>First Colony Foundation &amp; Британский музей</span>
+          </div>
+          <h1 class="display-title">Слой земли, заговоривший в XXI веке</h1>
+          <p class="lead-prose">
+            Долгое время считалось, что материальных следов пропавшей колонии не осталось. Прорыв наступил в 2012 году, когда рентген и инфракрасный свет просветили карту Джона Уайта, а последующие раскопки в глубине материка и на острове Хаттерас принесли подлинные елизаветинские артефакты.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="split-2col reveal-block">
+            <div>
+              <div class="kicker-meta">
+                <span class="accent-text">Открытие 2012 года</span>
+                <span aria-hidden="true">·</span>
+                <span>Инфракрасный сканер</span>
+              </div>
+              <h2 class="section-heading">Тайна заплатки на карте «La Virginea Pars»</h2>
+              <p class="body-prose">
+                На акварельной карте 1585 года в коллекции Британского музея на устье реки Чоуан наклеены два бумажных лоскутка. В 2012 году специалисты просветили карту на световом столе: под одной из заплаток проявился тщательно нарисованный четырёхконечный форт, заклеенный новым слоем бумаги без какого-либо военного символа.
+              </p>
+              <p class="body-prose" style="margin-top: 1rem;">
+                Историки полагают, что колонисты планировали переместиться именно сюда — в «глубину материка на 50 миль», о чём Джон Уайт упоминал в своих записках. Передвигайте ползунок под изображением, чтобы сравнить видимый пергамент и инфракрасную проекцию.
+              </p>
+
+              <div class="infrared-slider-wrap">
+                <label for="infrared-range" class="mono" style="font-size: 0.78rem; color: var(--text-muted);">Пергамент</label>
+                <input id="infrared-range" class="infrared-range" type="range" min="0" max="100" value="50" aria-label="Сравнение видимой карты и инфракрасного снимка" />
+                <label for="infrared-range" class="mono" style="font-size: 0.78rem; color: var(--accent-brass);">ИК-спектр</label>
+              </div>
+            </div>
+
+            <div>
+              <div class="infrared-compare">
+                <div class="infrared-compare__layer">
+                  <img
+                    src="src/assets/images/la_virginea_infrared_1796470932144.jpg"
+                    alt="Инфракрасное сканирование карты Джона Уайта с проступающим фортом"
+                    referrerpolicy="no-referrer"
+                  />
+                </div>
+                <div id="infrared-top-layer" class="infrared-compare__layer infrared-compare__top">
+                  <img
+                    src="src/assets/images/white_expedition_map_1796470930901.jpg"
+                    alt="Обычный видимый слой карты побережья Вирджинии 1585 года"
+                    referrerpolicy="no-referrer"
+                  />
+                </div>
+                <div id="infrared-divider" class="infrared-divider" aria-hidden="true"></div>
+              </div>
+              <figcaption class="figure-caption">Илл. 2 — Сравнение верхнего слоя карты 1585 г. и скрытого символа форта на слиянии рек Роанок и Чоуан.</figcaption>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface">
+        <div class="container">
+          <div class="reveal-block" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2.5rem;">
+            <div>
+              <div class="kicker-meta"><span class="accent-text">Каталог находок · 2012–2024</span></div>
+              <h2 class="section-heading" style="margin-bottom: 0;">Музейные витрины артефактов</h2>
+            </div>
+            <div class="filter-bar" role="tablist" aria-label="Фильтр мест раскопок">
+              <button type="button" class="filter-btn is-active" data-artifact-filter="all">Все раскопы</button>
+              <button type="button" class="filter-btn" data-artifact-filter="sitex">Site X (Берти)</button>
+              <button type="button" class="filter-btn" data-artifact-filter="hatteras">Хаттерас (Кроатоан)</button>
+              <button type="button" class="filter-btn" data-artifact-filter="roanoke">Остров Роанок</button>
+            </div>
+          </div>
+
+          <div id="artifacts-grid" class="gallery-grid gallery-grid--3 reveal-block">
+            <article class="exhibit-card" data-site="hatteras">
+              <div class="media-frame media-frame--1x1">
+                <img
+                  src="src/assets/images/croatoan_signet_ring_1796470931254.jpg"
+                  alt="Латунный перстень-печатка XVI века с гербом льва"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="exhibit-card__body">
+                <div class="exhibit-card__meta">ACC. 1998-HAT · Остров Хаттерас</div>
+                <h3 class="exhibit-card__title">Перстень-печатка с гербом льва</h3>
+                <p class="exhibit-card__desc">Латунный перстень XVI века, обнаруженный в индейском культурном слое на мысе Хаттерас — бывшем острове Кроатоан.</p>
+                <button type="button" class="btn-secondary" data-inspect-artifact="ring">Открыть паспорт экспоната</button>
+              </div>
+            </article>
+
+            <article class="exhibit-card" data-site="sitex">
+              <div class="media-frame media-frame--1x1">
+                <img
+                  src="src/assets/images/archaeology_excavation_site_1796470931467.jpg"
+                  alt="Английская глазурованная керамика Border Ware из раскопа Site X"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="exhibit-card__body">
+                <div class="exhibit-card__meta">ACC. 2015-BTX · Site X (округ Берти)</div>
+                <h3 class="exhibit-card__title">Керамика Border Ware и баночки для мазей</h3>
+                <p class="exhibit-card__desc">Десятки черепков бытовой английской посуды конца XVI века, найденных в яме на слиянии рек Чоуан и Роанок.</p>
+                <button type="button" class="btn-secondary" data-inspect-artifact="borderware">Открыть паспорт экспоната</button>
+              </div>
+            </article>
+
+            <article class="exhibit-card" data-site="hatteras">
+              <div class="media-frame media-frame--1x1">
+                <div class="media-fallback" style="height: 100%; background: radial-gradient(circle at 50% 40%, #242b31 0%, #101418 100%);">
+                  <span class="mono" style="color: var(--accent-brass); font-size: 0.78rem;">ВИТРИНА № 03</span>
+                  <strong style="font-family: var(--font-display); font-size: 1.55rem; color: var(--text-primary); margin-top: 0.5rem;">Эфес рапиры и свинцовые пломбы</strong>
+                  <span style="font-size: 0.85rem; margin-top: 0.4rem;">Раскопки Марка Хортона (2015–2018)</span>
+                </div>
+              </div>
+              <div class="exhibit-card__body">
+                <div class="exhibit-card__meta">ACC. 2016-HAT · Остров Хаттерас</div>
+                <h3 class="exhibit-card__title">Эфес елизаветинской рапиры и кремнёвый замок</h3>
+                <p class="exhibit-card__desc">Железный эфес шпаги конца XVI века, свинцовая пуля калибра мушкета и грифельная доска с буквами.</p>
+                <button type="button" class="btn-secondary" data-inspect-artifact="rapier">Открыть паспорт экспоната</button>
+              </div>
+            </article>
+
+            <article class="exhibit-card" data-site="roanoke">
+              <div class="media-frame media-frame--1x1">
+                <div class="media-fallback" style="height: 100%; background: radial-gradient(circle at 50% 40%, #23201b 0%, #101113 100%);">
+                  <span class="mono" style="color: var(--accent-brass); font-size: 0.78rem;">ВИТРИНА № 04</span>
+                  <strong style="font-family: var(--font-display); font-size: 1.55rem; color: var(--text-primary); margin-top: 0.5rem;">Пробирные тигли и сурьма</strong>
+                  <span style="font-size: 0.85rem; margin-top: 0.4rem;">Мастерская Томаса Хэрриота, Форт-Рали</span>
+                </div>
+              </div>
+              <div class="exhibit-card__body">
+                <div class="exhibit-card__meta">ACC. 1994-ROA · Форт-Рали (Роанок)</div>
+                <h3 class="exhibit-card__title">Научная мастерская и металлургические тигли</h3>
+                <p class="exhibit-card__desc">Следы химических опытов Томаса Хэрриота и Иоахима Ганца по выплавке меди и поиску руд в 1585–1586 гг.</p>
+                <button type="button" class="btn-secondary" data-inspect-artifact="crucibles">Открыть паспорт экспоната</button>
+              </div>
+            </article>
+
+            <article class="exhibit-card" data-site="sitex">
+              <div class="media-frame media-frame--1x1">
+                <div class="media-fallback" style="height: 100%; background: radial-gradient(circle at 50% 40%, #1d2824 0%, #0f1315 100%);">
+                  <span class="mono" style="color: var(--accent-brass); font-size: 0.78rem;">ВИТРИНА № 05</span>
+                  <strong style="font-family: var(--font-display); font-size: 1.55rem; color: var(--text-primary); margin-top: 0.5rem;">Металлургический шлак и гвозди</strong>
+                  <span style="font-size: 0.85rem; margin-top: 0.4rem;">Округ Берти · Участок 2022–2024</span>
+                </div>
+              </div>
+              <div class="exhibit-card__body">
+                <div class="exhibit-card__meta">ACC. 2023-BTX · Site X (округ Берти)</div>
+                <h3 class="exhibit-card__title">Кованые гвозди и свинцовый лом</h3>
+                <p class="exhibit-card__desc">Новейшие находки в верхних горизонтах Site X указывают на небольшую группу англичан, живших бок о бок с племенем меттакием.</p>
+                <button type="button" class="btn-secondary" data-inspect-artifact="nails">Открыть паспорт экспоната</button>
+              </div>
+            </article>
+
+            <article class="exhibit-card" data-site="roanoke">
+              <div class="media-frame media-frame--1x1">
+                <div class="media-fallback" style="height: 100%; background: radial-gradient(circle at 50% 40%, #24211c 0%, #0f1114 100%);">
+                  <span class="mono" style="color: var(--accent-brass); font-size: 0.78rem;">ВИТРИНА № 06</span>
+                  <strong style="font-family: var(--font-display); font-size: 1.55rem; color: var(--text-primary); margin-top: 0.5rem;">Медный жетон Ганса Нюрнберга</strong>
+                  <span style="font-size: 0.85rem; margin-top: 0.4rem;">Датировка чеканки: 1580–1585 гг.</span>
+                </div>
+              </div>
+              <div class="exhibit-card__body">
+                <div class="exhibit-card__meta">ACC. 1995-ROA · Форт-Рали (Роанок)</div>
+                <h3 class="exhibit-card__title">Счётный жетон (Jetton) из Нюрнберга</h3>
+                <p class="exhibit-card__desc">Торгово-счётный жетон мастера Ханса Шультеса или Вольфа Лауфера, применявшийся англичанами для расчётов и торговли.</p>
+                <button type="button" class="btn-secondary" data-inspect-artifact="jetton">Открыть паспорт экспоната</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="hall-pagination" aria-label="Навигация между залами">
+      <div class="container hall-pagination__grid">
+        <a href="palisade.html" class="btn-secondary" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»">← Назад: Зал III</a>
+        <a href="theories.html" class="btn-primary" data-transition data-hall="Зал V" data-title="Гипотезы и следствие">Далее: Зал V — Гипотезы и вердикт →</a>
+      </div>
+    </section>
+
+    <footer class="museum-footer">
+      <div class="container museum-footer__inner">
+        <div>Музей Роанок · Интерактивная историческая экспозиция «CROATOAN»</div>
+        <div class="footer-links">
+          <a href="index.html" data-transition data-hall="Зал I" data-title="Вход в архив">Экспозиция</a>
+          <a href="chronicle.html" data-transition data-hall="Зал II" data-title="Хроника экспедиций">Хроника</a>
+          <a href="palisade.html" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»">Палисад</a>
+          <a href="archaeology.html" data-transition data-hall="Зал IV" data-title="Археология XXI века">Археология</a>
+          <a href="theories.html" data-transition data-hall="Зал V" data-title="Гипотезы и следствие">Гипотезы</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Artifact Accession Detail Modal -->
+    <div id="artifact-modal" class="museum-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="artifact-modal-title">
+      <div class="museum-modal__dialog">
+        <div class="museum-modal__header">
+          <div>
+            <div class="kicker-meta"><span class="accent-text" id="artifact-modal-acc">ACC. 0000</span></div>
+            <h2 id="artifact-modal-title" class="subheading" style="margin-top: 0.35rem;">Название экспоната</h2>
+          </div>
+          <button type="button" class="modal-close-btn" data-close-artifact-modal aria-label="Закрыть карточку экспоната">Закрыть</button>
+        </div>
+        <div style="margin-top: 1.5rem;">
+          <p id="artifact-modal-desc" class="body-prose"></p>
+          <dl style="margin-top: 1.5rem;">
+            <div class="dossier-row"><dt>Место находки</dt><dd id="artifact-modal-place">—</dd></div>
+            <div class="dossier-row"><dt>Датировка</dt><dd id="artifact-modal-date">—</dd></div>
+            <div class="dossier-row"><dt>Материал и техника</dt><dd id="artifact-modal-material">—</dd></div>
+            <div class="dossier-row"><dt>Значение для следствия</dt><dd id="artifact-modal-significance">—</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div id="floorplan-modal" class="museum-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="floorplan-title">
+      <div class="museum-modal__dialog">
+        <div class="museum-modal__header">
+          <div>
+            <div class="kicker-meta"><span class="accent-text">Навигация по музею</span></div>
+            <h2 id="floorplan-title" class="subheading" style="margin-top: 0.35rem;">Путеводитель по залам экспозиции</h2>
+          </div>
+          <button type="button" class="modal-close-btn" data-close-modal aria-label="Закрыть путеводитель">Закрыть</button>
+        </div>
+        <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+          <a href="index.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал I" data-title="Вход в архив"><div class="exhibit-card__meta">Зал I · index.html</div><strong>Вход в архив и карта Внешних отмелей</strong></a>
+          <a href="chronicle.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал II" data-title="Хроника экспедиций"><div class="exhibit-card__meta">Зал II · chronicle.html</div><strong>Хроника экспедиций 1584–1590 и дневник Уайта</strong></a>
+          <a href="palisade.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал III" data-title="Загадка «CROATOAN»"><div class="exhibit-card__meta">Зал III · palisade.html</div><strong>Лаборатория палисада: слово «CROATOAN» и отсутствующий крест</strong></a>
+          <a href="archaeology.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал IV" data-title="Археология XXI века"><div class="exhibit-card__meta">Зал IV · archaeology.html</div><strong>Археология XXI века: Site X, Хаттерас и инфракрасная карта</strong></a>
+          <a href="theories.html" class="exhibit-card" style="padding: 1rem 1.25rem;" data-transition data-hall="Зал V" data-title="Гипотезы и следствие"><div class="exhibit-card__meta">Зал V · theories.html</div><strong>Пять гипотез, таблица улик и опрос посетителей</strong></a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
